@@ -1,7 +1,7 @@
 ---
 title: "10 Best AI Tools for Small Business in 2026"
 description: "Practical AI tools for small businesses in 2026 — covering writing, design, customer support, accounting, scheduling, and email marketing. Real picks with honest pricing."
-pubDate: 2026-05-15
+pubDate: "2026-05-15"
 author: "AI Daily Stack"
 tags: ["AI tools for small business", "small business AI", "AI productivity", "business automation", "AI software 2026", "best AI tools"]
 ---

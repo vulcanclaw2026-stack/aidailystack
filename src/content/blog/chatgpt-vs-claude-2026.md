@@ -1,7 +1,7 @@
 ---
 title: "ChatGPT vs Claude in 2026: Which AI Assistant Wins?"
 description: "An honest head-to-head comparison of ChatGPT and Claude in 2026. We break down writing, coding, reasoning, pricing, and free tiers to help you pick the right AI assistant."
-pubDate: 2026-05-15
+pubDate: "2026-05-15"
 author: "AI Daily Stack"
 tags: ["ChatGPT", "Claude", "AI assistant", "GPT-4", "Anthropic", "OpenAI", "AI comparison", "best AI chatbot 2026"]
 ---

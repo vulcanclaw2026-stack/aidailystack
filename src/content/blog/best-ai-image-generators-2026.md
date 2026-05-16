@@ -1,7 +1,7 @@
 ---
 title: "5 Best AI Image Generators in 2026 (Compared)"
 description: "A detailed, honest comparison of the top AI image generators in 2026 — Midjourney, DALL-E 3, Stable Diffusion, Adobe Firefly, and Ideogram. Quality, pricing, and use cases covered."
-pubDate: 2026-05-15
+pubDate: "2026-05-15"
 author: "AI Daily Stack"
 tags: ["AI image generators", "Midjourney", "DALL-E 3", "Stable Diffusion", "Adobe Firefly", "Ideogram", "AI art", "image generation"]
 ---
