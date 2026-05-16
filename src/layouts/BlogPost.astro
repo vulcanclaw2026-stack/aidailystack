@@ -1,0 +1,104 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: string;
+    author?: string;
+    tags?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric'
+});
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="container blog-post">
+    <header class="post-header">
+      <div class="post-meta">
+        <time datetime={frontmatter.pubDate}>{formattedDate}</time>
+        {frontmatter.tags && (
+          <div class="tags">
+            {frontmatter.tags.map(tag => <span class="tag">{tag}</span>)}
+          </div>
+        )}
+      </div>
+      <h1>{frontmatter.title}</h1>
+      <p class="post-description">{frontmatter.description}</p>
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .blog-post { padding: 3rem 0; }
+  .post-header { margin-bottom: 2.5rem; }
+  .post-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0.75rem 0;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .post-description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .tags { display: flex; gap: 0.5rem; }
+  .tag {
+    background: var(--surface);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+  .post-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .post-content :global(h2) {
+    font-size: 1.5rem;
+    margin: 2.5rem 0 1rem;
+    font-weight: 600;
+  }
+  .post-content :global(h3) {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.75rem;
+    font-weight: 600;
+  }
+  .post-content :global(p) { margin-bottom: 1.25rem; }
+  .post-content :global(ul), .post-content :global(ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .post-content :global(li) { margin-bottom: 0.5rem; }
+  .post-content :global(a) { text-decoration: underline; }
+  .post-content :global(strong) { color: #fff; }
+  .post-content :global(code) {
+    background: var(--surface);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  .post-content :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+</style>

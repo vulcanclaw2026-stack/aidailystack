@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf()
+);
+---
+
+<Base title="Best AI Tools Reviewed Daily" description="Daily reviews, comparisons, and guides for the best AI tools. Find the right AI software for your workflow.">
+  <section class="hero container">
+    <h1>Find the <span>right AI tool</span> for the job.</h1>
+    <p>No fluff. No hype. Just honest reviews and practical guides for AI tools that actually work.</p>
+  </section>
+  <section class="container posts">
+    <h2>Latest Posts</h2>
+    <div class="post-list">
+      {posts.map(post => (
+        <a href={`/blog/${post.id}/`} class="post-card">
+          <div class="post-card-meta">
+            <time datetime={post.data.pubDate}>
+              {new Date(post.data.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </time>
+            {post.data.tags && (
+              <span class="tag">{post.data.tags[0]}</span>
+            )}
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 4rem 0 3rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .posts { padding-bottom: 2rem; }
+  .posts h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-list { display: flex; flex-direction: column; gap: 1rem; }
+  .post-card {
+    display: block;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    transition: background 0.15s;
+  }
+  .post-card:hover { background: var(--surface-hover); }
+  .post-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.35rem;
+  }
+  .post-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .post-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .tag {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+  }
+</style>

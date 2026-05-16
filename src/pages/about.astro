@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description="About AI Daily Stack — honest AI tool reviews and guides.">
+  <section class="container page">
+    <h1>About AI Daily Stack</h1>
+    <div class="content">
+      <p>We test AI tools so you don't have to waste time on the wrong ones.</p>
+      <p>Every day, new AI tools launch promising to revolutionize your workflow. Most of them are mediocre. Some are genuinely great. The problem is telling them apart without burning hours on free trials and tutorials.</p>
+      <p>That's what we do. We test each tool hands-on, put it through real workflows, and give you an honest breakdown of what works, what doesn't, and whether it's worth your money.</p>
+      <h2>What we cover</h2>
+      <ul>
+        <li><strong>AI writing tools</strong> — content generators, copywriting assistants, SEO writers</li>
+        <li><strong>AI image & design</strong> — generators, editors, brand tools</li>
+        <li><strong>AI productivity</strong> — automation, meeting assistants, workflow tools</li>
+        <li><strong>AI coding</strong> — code assistants, debugging tools, deployment helpers</li>
+        <li><strong>AI business tools</strong> — CRM, analytics, customer support bots</li>
+      </ul>
+      <h2>Our approach</h2>
+      <p>No sponsored rankings. No pay-to-play. If a tool is good, we say so. If it's overpriced garbage, we say that too. Our reviews include real pricing breakdowns, actual use cases, and direct comparisons with alternatives.</p>
+      <p>Have a tool you want us to review? <a href="mailto:hello@aidailystack.com">Drop us a line</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page { padding: 3rem 0; }
+  .page h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .content p { margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.8; }
+  .content h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 0.75rem; color: var(--text); }
+  .content ul { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+  .content li { margin-bottom: 0.5rem; color: var(--text-muted); }
+  .content strong { color: var(--text); }
+  .content a { text-decoration: underline; }
+</style>
